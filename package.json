@@ -1,0 +1,10 @@
+{
+  "name": "enxoval-do-miguel",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "test": "node --test",
+    "preview": "node scripts/serve.js",
+    "build:migration": "node scripts/build-migration.js"
+  }
+}

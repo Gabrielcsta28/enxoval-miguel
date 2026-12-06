@@ -4,83 +4,131 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <meta name="robots" content="noindex,nofollow">
-  <title>Enxoval do Miguel</title>
+  <meta name="theme-color" content="#246a68">
+  <meta name="description" content="Um mar de carinho para o Miguel. Acompanhe os preparativos do enxoval e as descobertas da gestação.">
+  <title>Enxoval do Miguel · Uma pescaria de amor</title>
   <link rel="stylesheet" href="css/style.css">
   <script type="module" src="js/app.js"></script>
 </head>
 <body>
   <header class="hero">
-    <div class="cloud" aria-hidden="true">☁️ 🧸 ☁️</div>
-    <div class="stars" aria-hidden="true">★ ★ ★</div>
-    <h1>Enxoval do Miguel</h1>
-    <p>Nascimento previsto: 06/04/2027 • checklist essencial para os primeiros 6 meses 💙</p>
-    <button id="authBtn" class="btn ghost" type="button">Entrar para editar</button>
-  </header>
-
-  <div class="tabs wrap" role="tablist" aria-label="Seções da página">
-    <button role="tab" id="tab-enxoval" aria-controls="painel-enxoval" data-hash="enxoval" type="button">🧺 Enxoval</button>
-    <button role="tab" id="tab-gestacao" aria-controls="painel-gestacao" data-hash="gestacao" type="button">🤰 Gestação</button>
-  </div>
-
-  <main class="wrap">
-    <section id="painel-enxoval" role="tabpanel" aria-labelledby="tab-enxoval">
-      <div class="panel">
-        <div class="progressText"><span>Progresso do enxoval</span><span id="count">Carregando…</span></div>
-        <div class="progress" aria-hidden="true"><div class="bar" id="bar"></div></div>
-        <div class="actions">
-          <button class="btn primary" id="shareBtn" type="button">Enviar resumo pelo WhatsApp</button>
-          <button class="btn secondary" type="button" onclick="window.print()">Salvar / imprimir</button>
-          <button class="btn secondary editor-only" id="resetBtn" type="button">Limpar marcações</button>
-        </div>
-        <p class="note viewer-only">Você está no modo visualização. As marcações são atualizadas por quem organiza o enxoval.</p>
+    <div class="topbar wrap">
+      <a class="brand" href="#enxoval"><span aria-hidden="true"><svg width="24" height="24" viewBox="0 0 32 32" fill="none"><path d="M5 16c5-8 13-8 19 0-6 8-14 8-19 0Z" fill="#6eaa96"/><path d="m23 16 7-6v12Z" fill="#478a77"/><path d="m14 10 6-5 1 7" fill="#a8b885"/><circle cx="11" cy="15" r="1.4" fill="#204f50"/></svg></span> Cantinho do Miguel</a>
+      <button id="authBtn" class="btn ghost" type="button">Entrar para editar</button>
+    </div>
+    <div class="hero-content wrap">
+      <div class="hero-copy">
+        <span class="eyebrow">NOSSA MAIOR AVENTURA ESTÁ CHEGANDO</span>
+        <h1>Enxoval do <em>Miguel</em></h1>
+        <p>Entre peixinhos e pequenas conquistas,<br>preparamos um mundo de carinho para você.</p>
+        <span class="due-date"><span aria-hidden="true">☀</span> Nascimento previsto: 06 de abril de 2027</span>
       </div>
+      <img class="hero-art" src="assets/pescaria.svg" alt="Duas varinhas de pesca à beira de um lago com peixinhos coloridos, plantas e um barquinho." width="600" height="360">
+    </div>
+  </header>
+  <nav class="tabs wrap" role="tablist" aria-label="Seções da página">
+    <button role="tab" id="tab-enxoval" aria-controls="painel-enxoval" aria-selected="true" data-hash="enxoval" type="button"><span aria-hidden="true">🐟</span> Enxoval</button>
+    <button role="tab" id="tab-gestacao" aria-controls="painel-gestacao" aria-selected="false" data-hash="gestacao" type="button"><span aria-hidden="true">♡</span> Gestação</button>
+    <button role="tab" id="tab-remedios" aria-controls="painel-remedios" aria-selected="false" class="editor-only" data-private data-hash="remedios" type="button" hidden><span aria-hidden="true">▣</span> Remédios <span class="lock-label">Privado</span></button>
+    <button role="tab" id="tab-calendario" aria-controls="painel-calendario" aria-selected="false" class="editor-only" data-private data-hash="calendario" type="button" hidden><span aria-hidden="true">▦</span> Calendário <span class="lock-label">Privado</span></button>
+  </nav>
+  <main class="wrap main-content">
+    <p id="connectionNotice" class="notice" role="status" hidden></p>
+    <p id="setupNotice" class="notice" role="status" hidden></p>
+    <section id="painel-enxoval" role="tabpanel" aria-labelledby="tab-enxoval">
+      <div class="panel progress-panel">
+        <div class="progress-heading">
+          <div><span class="eyebrow">CADA DETALHE É UM POUQUINHO DE AMOR</span><h2>Nossa pescaria de preparativos</h2><p id="count" class="progress-caption" aria-live="polite">Carregando o enxoval…</p></div>
+          <span class="progress-percent" id="overallPercent">0<small>%</small></span>
+        </div>
+        <div class="progress" id="overallProgress" role="progressbar" aria-label="Progresso do enxoval" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><div class="bar" id="bar"></div></div>
+        <div class="progress-bottom"><span id="completedCount">Preparando a lista…</span><span aria-hidden="true">Um peixinho de cada vez ♡</span></div>
+        <div class="actions">
+          <button class="btn primary" id="shareBtn" type="button">Compartilhar pelo WhatsApp <span aria-hidden="true">↗</span></button>
+          <button class="btn secondary" id="printBtn" type="button">Salvar / imprimir</button>
+          <button class="btn subtle editor-only" id="resetBtn" type="button">Zerar quantidades</button>
+        </div>
+        <p class="note viewer-only">Acompanhe por aqui o que já conseguimos. As quantidades são atualizadas pela família.</p>
+      </div>
+      <div class="section-heading"><div><span class="eyebrow">O QUE ESTAMOS PREPARANDO</span><h2>Pequenos detalhes, muito carinho</h2></div><button id="addItemBtn" class="btn primary editor-only" type="button">+ Adicionar item</button></div>
+      <label class="search-field"><span class="sr-only">Buscar itens ou categorias</span><span aria-hidden="true">⌕</span><input id="searchItems" type="search" placeholder="Encontrar um item no enxoval…" autocomplete="off"></label>
       <div class="months" id="list"></div>
     </section>
-
     <section id="painel-gestacao" role="tabpanel" aria-labelledby="tab-gestacao" hidden>
+      <div class="section-heading"><div><span class="eyebrow">CRESCENDO EM AMOR</span><h2>As descobertas da gestação</h2></div></div>
       <form id="updateForm" class="panel editor-only">
-        <h2>Nova atualização</h2>
+        <h3>Uma nova descoberta</h3>
         <div class="grid">
-          <label class="field">Semana *
-            <input name="week" type="number" min="1" max="42" required>
-          </label>
-          <label class="field">Data do exame
-            <input name="exam_date" type="date">
-          </label>
-          <label class="field">Tamanho (cm)
-            <input name="size_cm" type="number" min="0" step="0.1">
-          </label>
-          <label class="field">Peso (g)
-            <input name="weight_g" type="number" min="0" step="1">
-          </label>
+          <label class="field">Semana *<input name="week" type="number" min="1" max="42" required></label>
+          <label class="field">Data do exame<input name="exam_date" type="date"></label>
+          <label class="field">Tamanho (cm)<input name="size_cm" type="number" min="0" max="999" step="0.1"></label>
+          <label class="field">Peso (g)<input name="weight_g" type="number" min="0" max="100000" step="1"></label>
         </div>
-        <label class="field">Observações
-          <textarea name="notes" rows="3" maxlength="1000" placeholder="Ex.: Miguel está do tamanho de um limão 🍋"></textarea>
-        </label>
-        <label class="field">Fotos do ultrassom (até 6)
-          <input name="photos" type="file" accept="image/jpeg,image/png,image/webp" multiple>
-        </label>
-        <p class="note">⚠️ Antes de enviar, recorte o nome da mãe, o hospital e outros dados pessoais da imagem. As fotos ficarão visíveis para quem tiver o link.</p>
+        <label class="field">Observações<textarea name="notes" rows="3" maxlength="1000" placeholder="Uma descoberta para guardar no coração…"></textarea></label>
+        <label class="field">Fotos do ultrassom (até 6)<input name="photos" type="file" accept="image/jpeg,image/png,image/webp" multiple></label>
+        <p class="note">Esta aba é pública. Recorte nomes, hospital e outros dados pessoais das fotos antes de enviar.</p>
         <button class="btn primary" type="submit">Salvar atualização</button>
       </form>
       <div id="timeline" class="timeline"></div>
     </section>
-  </main>
-
-  <footer>Feito especialmente para o Miguel 🍼💙</footer>
-
-  <dialog id="loginDialog">
-    <form id="loginForm">
-      <h2>Entrar para editar</h2>
-      <label class="field">E-mail <input name="email" type="email" autocomplete="username" required></label>
-      <label class="field">Senha <input name="password" type="password" autocomplete="current-password" required></label>
-      <div class="actions">
-        <button class="btn primary" type="submit">Entrar</button>
-        <button class="btn secondary" type="button" id="cancelLogin">Cancelar</button>
+    <section id="painel-remedios" class="private-panel" data-private role="tabpanel" aria-labelledby="tab-remedios" hidden>
+      <div class="section-heading"><div><span class="eyebrow">SÓ PARA A FAMÍLIA · ÁREA PRIVADA</span><h2>Cuidados da mamãe e do bebê</h2><p>Os medicamentos e as orientações que vocês desejam acompanhar.</p></div><button id="addMedicationBtn" class="btn primary" type="button">+ Adicionar remédio</button></div>
+      <div id="medicationList" class="medication-columns"></div>
+    </section>
+    <section id="painel-calendario" class="private-panel" data-private role="tabpanel" aria-labelledby="tab-calendario" hidden>
+      <div class="section-heading"><div><span class="eyebrow">SÓ PARA A FAMÍLIA · ÁREA PRIVADA</span><h2>Um encontro com cada descoberta</h2><p>Consultas, exames e os próximos cuidados no calendário.</p></div><button id="addAppointmentBtn" class="btn primary" type="button">+ Novo compromisso</button></div>
+      <div class="calendar-layout">
+        <div class="panel calendar-panel">
+          <div class="calendar-toolbar"><button id="prevMonth" class="icon-btn" type="button" aria-label="Mês anterior">‹</button><h3 id="calendarTitle"></h3><button id="nextMonth" class="icon-btn" type="button" aria-label="Próximo mês">›</button></div>
+          <div class="calendar-weekdays" aria-hidden="true"><span>Dom</span><span>Seg</span><span>Ter</span><span>Qua</span><span>Qui</span><span>Sex</span><span>Sáb</span></div>
+          <div id="calendarGrid" class="calendar-grid" aria-label="Dias do mês"></div>
+          <div class="calendar-legend"><span><i></i> Dia com compromisso</span><button id="todayBtn" class="text-btn" type="button">Ir para hoje</button></div>
+        </div>
+        <div class="panel agenda-panel"><div class="agenda-heading"><h3 id="agendaTitle">Compromissos do mês</h3><button id="showMonthBtn" class="text-btn" type="button" hidden>Ver mês inteiro</button></div><div id="appointmentList" class="agenda"></div></div>
       </div>
-    </form>
-  </dialog>
-
+    </section>
+  </main>
+  <footer><span aria-hidden="true">🐟 ─── ♡ ─── 🐟</span><p>Feito com carinho para a maior aventura das nossas vidas.</p><strong>Enxoval do Miguel</strong></footer>
+  <dialog id="loginDialog"><form id="loginForm">
+    <span class="eyebrow">BEM-VINDOS AO NOSSO CANTINHO</span><h2>Entrar para cuidar</h2>
+    <p class="dialog-intro">A edição e os cuidados privados são exclusivos da família.</p>
+    <label class="field">E-mail<input name="email" type="email" autocomplete="username" required></label>
+    <label class="field">Senha<input name="password" type="password" autocomplete="current-password" required></label>
+    <p id="loginError" class="form-error" role="alert" hidden></p>
+    <div class="actions"><button class="btn primary" type="submit">Entrar</button><button class="btn secondary" type="button" id="cancelLogin">Cancelar</button></div>
+  </form></dialog>
+  <dialog id="itemDialog" class="editor-dialog"><form id="itemForm">
+    <h2 id="itemDialogTitle">Adicionar item</h2><input name="item_id" type="hidden">
+    <label class="field">Nome do item *<input name="name" maxlength="160" required></label>
+    <div class="grid"><label class="field">Categoria *<input name="category" list="categoryOptions" maxlength="160" required></label><label class="field">Quantidade desejada *<input name="target_quantity" type="number" min="1" max="100000" step="1" value="1" required></label></div>
+    <datalist id="categoryOptions"></datalist>
+    <label class="field">Detalhes<textarea name="details" maxlength="500" rows="2" placeholder="Tamanho, cor, observações…"></textarea></label>
+    <p class="note">Você pode mudar o nome e a meta sem perder as quantidades recebidas.</p>
+    <p class="form-error" data-form-error role="alert" hidden></p>
+    <div class="actions"><button class="btn primary" type="submit">Salvar item</button><button class="btn secondary" type="button" data-close-dialog>Cancelar</button><button id="archiveItemBtn" class="btn danger" type="button" hidden>Remover da lista</button></div>
+  </form></dialog>
+  <dialog id="medicationDialog" class="editor-dialog"><form id="medicationForm">
+    <h2 id="medicationDialogTitle">Adicionar remédio</h2><input name="id" type="hidden">
+    <div class="grid"><label class="field">Para quem?<select name="person"><option value="mother">Mamãe</option><option value="baby">Bebê</option></select></label><label class="field">Nome do medicamento *<input name="name" maxlength="160" required></label></div>
+    <div class="grid"><label class="field">Dose prescrita<input name="dosage" maxlength="200" placeholder="Conforme a receita"></label><label class="field">Horários / frequência<input name="schedule" maxlength="200" placeholder="Conforme orientação recebida"></label></div>
+    <label class="field">Profissional responsável<input name="prescribed_by" maxlength="160"></label>
+    <div class="grid"><label class="field">Início<input name="starts_on" type="date"></label><label class="field">Término<input name="ends_on" type="date"></label></div>
+    <label class="field">Observações<textarea name="notes" maxlength="1000" rows="3"></textarea></label>
+    <label class="checkbox-field"><input name="active" type="checkbox" checked> Em uso</label>
+    <p class="form-error" data-form-error role="alert" hidden></p>
+    <div class="actions"><button class="btn primary" type="submit">Salvar remédio</button><button class="btn secondary" type="button" data-close-dialog>Cancelar</button><button id="deleteMedicationBtn" class="btn danger" type="button" hidden>Excluir</button></div>
+  </form></dialog>
+  <dialog id="appointmentDialog" class="editor-dialog"><form id="appointmentForm">
+    <h2 id="appointmentDialogTitle">Novo compromisso</h2><input name="id" type="hidden">
+    <label class="field">Título *<input name="title" maxlength="160" required placeholder="Ex.: ultrassom, pediatra…"></label>
+    <div class="grid"><label class="field">Tipo<select name="kind"><option value="consultation">Consulta</option><option value="exam">Exame</option><option value="other">Outro</option></select></label><label class="field">Para quem?<select name="person"><option value="mother">Mamãe</option><option value="baby">Bebê</option></select></label></div>
+    <label class="field">Data e horário *<input name="scheduled_at" type="datetime-local" required></label>
+    <label class="field">Local<input name="location" maxlength="250"></label>
+    <label class="field">Profissional responsável<input name="provider" maxlength="160"></label>
+    <label class="field">Observações<textarea name="notes" rows="3" maxlength="1000" placeholder="Preparo do exame, documentos para levar…"></textarea></label>
+    <p class="form-error" data-form-error role="alert" hidden></p>
+    <div class="actions"><button class="btn primary" type="submit">Salvar compromisso</button><button class="btn secondary" type="button" data-close-dialog>Cancelar</button><button id="deleteAppointmentBtn" class="btn danger" type="button" hidden>Excluir</button></div>
+  </form></dialog>
   <div id="toast" role="status" aria-live="polite"></div>
 </body>
 </html>
